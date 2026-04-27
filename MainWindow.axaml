@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sp="using:ScottPlot.Avalonia"
+        x:Class="Lab_4_CHM.MainWindow"
+        Title="Lab 4: Лагранж та Сплайн"
+        Width="1200" Height="850">
+
+    <Grid ColumnDefinitions="450, *">
+        <!-- Ліва панель: Ввід даних та результати обчислень -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, Auto, Auto, *" Margin="10">
+            
+            <!-- Введення координат -->
+            <StackPanel Grid.Row="0">
+                <TextBlock Text="Введіть координати (X Y):" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="InputCoordinates" Height="120" AcceptsReturn="True" />
+            </StackPanel>
+            
+            <!-- Кнопки та помилки -->
+            <StackPanel Grid.Row="1" Margin="0,15,0,15">
+                <Button Content="Розрахувати та Побудувати" Click="Calculate_Click" 
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                <TextBlock x:Name="ErrorTextBlock" Foreground="Red" TextWrapping="Wrap" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Заголовок для результатів -->
+            <TextBlock Grid.Row="2" Text="Результати обчислень:" FontWeight="Bold" Margin="0,0,0,5"/>
+            
+            <!-- Поле для виведення системи рівнянь та вектора U (m) -->
+            <TextBox x:Name="OutputLog" Grid.Row="3" IsReadOnly="True" AcceptsReturn="True" 
+                     TextWrapping="Wrap" FontFamily="Consolas, Courier New, Monospace" 
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        </Grid>
+
+        <!-- Права панель: Графіки -->
+        <Grid Grid.Column="1" RowDefinitions="*, *">
+            <!-- Графік 1: Поліном та Сплайн -->
+            <sp:AvaPlot x:Name="PlotFunctions" Grid.Row="0" Margin="10"/>
+
+            <!-- Графік 2: Функція різниці -->
+            <sp:AvaPlot x:Name="PlotDifference" Grid.Row="1" Margin="10"/>
+        </Grid>
+    </Grid>
+</Window>
